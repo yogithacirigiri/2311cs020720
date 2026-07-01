@@ -1,24 +1,10 @@
-# 2311cs020720
 # Vehicle Maintenance & Notification System
 
 ## Overview
-This project is a FastAPI-based backend system that includes:
-- Vehicle scheduling system for mechanics
-- Campus notification system
-
----
-
-## Features
-
-### 1. Vehicle Scheduler API
-- Assigns vehicles to mechanics using greedy + heap algorithm
-- Balances workload across mechanics
-- Supports multiple depots
-
-### 2. Notification System
-- Create notifications
-- Store notifications in memory
-- Retrieve all notifications
+This project is a FastAPI backend system that includes:
+- Vehicle scheduling using heap-based algorithm
+- Load balancing across mechanics
+- Notification system using REST APIs
 
 ---
 
@@ -26,10 +12,84 @@ This project is a FastAPI-based backend system that includes:
 - Python
 - FastAPI
 - Uvicorn
-- Heapq (for scheduling logic)
+- Heapq (Priority Queue)
+
+---
+
+## Project Structure
+app/
+├── main.py
+├── scheduler.py
+├── notifications.py
 
 ---
 
 ## How to Run
 
 ### Install dependencies
+pip install fastapi uvicorn
+
+---
+
+### Run server
+python -m uvicorn app.main:app --reload
+
+---
+
+### Open in browser
+Home:
+http://127.0.0.1:8000
+
+Schedule API:
+http://127.0.0.1:8000/schedule
+
+Notifications API:
+http://127.0.0.1:8000/notify
+
+---
+
+### API Documentation (Swagger)
+http://127.0.0.1:8000/docs
+
+---
+
+## API Endpoints
+
+GET /
+Returns API status
+
+GET /schedule
+Returns vehicle-mechanic assignment
+
+GET /notify
+Returns all notifications
+
+POST /notify
+Creates a new notification
+
+Example POST body:
+{
+  "title": "Test",
+  "message": "Hello students",
+  "recipients": [1,2,3]
+}
+
+---
+
+## Algorithm Used
+- Greedy scheduling
+- Min Heap (priority queue)
+- Load balancing logic
+
+---
+
+## Features
+- FastAPI backend
+- Scheduling system
+- Notification system
+- Swagger UI support
+
+---
+
+## Author
+Backend Assignment Project
